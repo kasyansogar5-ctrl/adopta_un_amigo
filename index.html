@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopta un Amigo | Encuentra tu compañero ideal</title>
+    <meta name="description" content="Sitio web para la adopción de perros. Encuentra a tu nuevo mejor amigo y dale un hogar para siempre.">
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">
+                <i class="fas fa-paw"></i> Adopta un Amigo
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#inicio" class="nav__link active-link" data-view="inicio">Inicio</a></li>
+                    <li class="nav__item"><a href="#disponibles" class="nav__link" data-view="disponibles">Disponibles</a></li>
+                    <li class="nav__item"><a href="#adoptados" class="nav__link" data-view="adoptados">Adoptados</a></li>
+                    <li class="nav__item"><a href="#ingreso" class="nav__link" data-view="ingreso">Registrar Perro</a></li>
+                    <li class="nav__item"><a href="#adopta" class="nav__link">Adopta</a></li>
+                    <li class="nav__item"><a href="#contacto" class="nav__link">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="nav__toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view active-view" id="inicio">
+            <div class="hero">
+                <div class="hero__container container">
+                    <h1 class="hero__title">Encuentra a tu amigo fiel</h1>
+                    <p class="hero__description">Miles de perros esperan un hogar. El tuyo podría ser el próximo.</p>
+                    <a href="#disponibles" class="button" data-view-link="disponibles">Ver Perros en Adopción</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="disponibles">
+            <div class="gallery section">
+                <h2 class="section__title fade-in">Amigos Buscando un Hogar</h2>
+                <div class="gallery__container container grid fade-in" id="disponibles-gallery">
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="adoptados">
+            <div class="gallery section">
+                <h2 class="section__title fade-in">¡Adoptados y Felices!</h2>
+                <div class="gallery__container container grid fade-in" id="adoptados-gallery">
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="ingreso">
+            <div class="adoption section">
+                <h2 class="section__title">Registrar Nuevo Amigo</h2>
+                <div class="adoption__container container">
+                    <form class="adoption__form" id="new-dog-form" novalidate>
+                        <p class="form__description">Completa los datos para registrar un nuevo cachorro en el sistema.</p>
+                        <div class="form__group"><input type="text" id="ingreso-nombre" name="nombre" class="form__input" placeholder=" " required><label for="ingreso-nombre" class="form__label">Nombre</label><span class="form__error-message"></span></div>
+                        <div class="form__group"><input type="text" id="ingreso-edad" name="edad" class="form__input" placeholder=" " required><label for="ingreso-edad" class="form__label">Edad (ej: 2 años)</label><span class="form__error-message"></span></div>
+                        <div class="form__group"><input type="text" id="ingreso-raza" name="raza" class="form__input" placeholder=" " required><label for="ingreso-raza" class="form__label">Raza</label><span class="form__error-message"></span></div>
+                        <div class="form__group"><input type="text" id="ingreso-foto" name="foto" class="form__input" placeholder=" " required><label for="ingreso-foto" class="form__label">URL de la Foto Principal</label><span class="form__error-message"></span></div>
+                        <div class="form__group"><select id="ingreso-tamano" name="tamano" class="form__input" required><option value="" disabled selected>Tamaño</option><option value="Pequeño">Pequeño</option><option value="Mediano">Mediano</option><option value="Grande">Grande</option></select><span class="form__error-message"></span></div>
+                        <div class="form__group"><select id="ingreso-sexo" name="sexo" class="form__input" required><option value="" disabled selected>Sexo</option><option value="Macho">Macho</option><option value="Hembra">Hembra</option></select><span class="form__error-message"></span></div>
+                        <div class="form__group"><textarea id="ingreso-descripcion" name="descripcion" class="form__input" placeholder=" " required></textarea><label for="ingreso-descripcion" class="form__label">Descripción</label><span class="form__error-message"></span></div>
+                        <h4 class="form__subtitle">Registro de Salud Inicial</h4>
+                        <div class="form__group"><input type="text" id="ingreso-condicion" name="condicion" class="form__input" placeholder=" " required><label for="ingreso-condicion" class="form__label">Condición Actual</label><span class="form__error-message"></span></div>
+                        <div class="form__group"><input type="date" id="ingreso-control" name="control" class="form__input" placeholder=" " required><label for="ingreso-control" class="form__label">Último Control</label><span class="form__error-message"></span></div>
+                        <div class="form__group"><textarea id="ingreso-vacunas" name="vacunas" class="form__input" placeholder=" " required></textarea><label for="ingreso-vacunas" class="form__label">Vacunas</label><span class="form__error-message"></span></div>
+                        <button type="submit" class="button button--form">Registrar Cachorro</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="adoption section" id="adopta">
+            <h2 class="section__title">Formulario de Adopción</h2>
+            <div class="adoption__container container">
+                <form class="adoption__form" id="adoption-form" novalidate>
+                    <p class="form__description">Completa este formulario para iniciar el proceso de adopción. Nuestro equipo revisará tu solicitud y se pondrá en contacto contigo.</p>
+                 
+                    <input type="hidden" id="dog-id-to-adopt" name="dogId">
+                    <div class="form__group"> 
+                        <input type="text" id="nombre" name="nombre" class="form__input" placeholder=" " required>
+                        <label for="nombre" class="form__label">Nombre Completo</label>
+                        <span class="form__error-message"></span>
+                    </div>
+                    <div class="form__group">
+                        <input type="email" id="email" name="email" class="form__input" placeholder=" " required>
+                        <label for="email" class="form__label">Correo Electrónico</label>
+                        <span class="form__error-message"></span>
+                    </div>
+                    <div class="form__group">
+                        <input type="tel" id="telefono" name="telefono" class="form__input" placeholder=" " required>
+                        <label for="telefono" class="form__label">Teléfono</label>
+                        <span class="form__error-message"></span>
+                    </div>
+
+                    
+                    <div class="form__group">
+                        <select id="vivienda" name="vivienda" class="form__input" required>
+                            <option value="" disabled selected>Tipo de Vivienda</option>
+                            <option value="casa">Casa con patio</option>
+                            <option value="apartamento">Apartamento</option>
+                            <option value="finca">Finca o campo</option>
+                        </select>
+                        <span class="form__error-message"></span>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label--static">¿Tienes otros animales en casa?</label>
+                        <div class="form__radio-group">
+                            <input type="radio" id="otros-animales-si" name="otros_animales" value="si"> <label for="otros-animales-si">Sí</label>
+                            <input type="radio" id="otros-animales-no" name="otros_animales" value="no" checked> <label for="otros-animales-no">No</label>
+                        </div>
+                    </div>
+
+                    
+                     <div class="form__group">
+                        <label class="form__label--static">Preferencia de tamaño del perro</label>
+                        <div class="form__radio-group">
+                            <input type="radio" id="tamano-pequeno" name="tamano_pref" value="pequeno"> <label for="tamano-pequeno">Pequeño</label>
+                            <input type="radio" id="tamano-mediano" name="tamano_pref" value="mediano"> <label for="tamano-mediano">Mediano</label>
+                            <input type="radio" id="tamano-grande" name="tamano_pref" value="grande"> <label for="tamano-grande">Grande</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="button button--form">Enviar Solicitud</button>
+                    <button type="submit" class="button button--form">Confirmar Adopción</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    
+    <footer class="footer" id="contacto">
+        <div class="footer__container container">
+            <h3 class="footer__title">Adopta un Amigo</h3>
+            <p class="footer__description">Cambiando vidas, un perro a la vez.</p>
+            <div class="footer__social">
+                <a href="#" class="footer__social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="footer__social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="footer__social-link"><i class="fab fa-twitter"></i></a>
+            </div>
+            <span class="footer__copy">&#169; 2025 Adopta un Amigo. Todos los derechos reservados.</span>
+        </div>
+    </footer>
+
+    <div class="modal" id="dog-modal">
+        <div class="modal__content">
+            <span class="modal__close" id="modal-close">&times;</span>
+            <div class="modal__body">
+                
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="modal" id="success-modal">
+        <div class="modal__content modal__content--success">
+            <span class="modal__close" id="success-modal-close">&times;</span>
+            <div class="modal__body--success">
+                <i class="fas fa-check-circle"></i>
+                <h2>¡Solicitud Enviada!</h2>
+                <p>Gracias por tu interés. Hemos recibido tu solicitud y nuestro equipo se pondrá en contacto contigo muy pronto.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
